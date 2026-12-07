@@ -1,0 +1,16 @@
+<nav class="navbar navbar-expand navbar-dark bg-dark mb-4">
+    <div class="container-fluid px-5 flex-wrap">
+        <a class="navbar-brand" href="/home">Каталог Google Play</a>
+        <div class="navbar-nav me-auto">
+            <a class="nav-link {% if request.url.path == '/apps' %}active{% endif %}" href="/apps">Каталог</a>
+            <a class="nav-link {% if request.url.path == '/analysis' %}active{% endif %}" href="/analysis">Подбор по цене</a>
+            <a class="nav-link {% if request.url.path == '/segment' %}active{% endif %}" href="/segment">Статистика</a>
+            <a class="nav-link {% if request.url.path == '/bootstrap' %}active{% endif %}" href="/bootstrap">Bootstrap</a>
+            <a class="nav-link {% if request.url.path == '/similarity' %}active{% endif %}" href="/similarity">Похожие разработчики</a>
+        </div>
+        <form method="post" action="/logout" class="d-flex align-items-center mb-0">
+            <span class="text-light me-3">{{ user.username }}</span>
+            <button type="submit" class="btn btn-outline-light btn-sm">Выйти</button>
+        </form>
+    </div>
+</nav>

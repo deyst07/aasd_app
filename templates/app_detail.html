@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ app.app_name|appname }} — подробная информация</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #f8f9fa; padding-bottom: 36px; }
+        .detail-card { border: 0; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.05); }
+        .detail-table th { width: 34%; color: #495057; font-weight: 600; }
+        .detail-table td { overflow-wrap: anywhere; }
+        .section-title { color: #0d6efd; font-weight: 700; }
+    </style>
+</head>
+<body>
+{% include "nav.html" %}
+<div class="container my-4">
+    <a href="/apps" class="btn btn-outline-secondary btn-sm mb-3">← Вернуться в каталог</a>
+
+    <div class="card detail-card mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+                <div>
+                    <div class="text-muted small mb-1">Подробная информация о приложении</div>
+                    <h1 class="h2 text-primary fw-bold mb-2">{{ app.app_name|appname }}</h1>
+                    <div class="text-muted">{{ app.developer_id or 'Разработчик не указан' }}</div>
+                </div>
+                <div class="text-md-end">
+                    <div class="fs-5 fw-bold text-warning">⭐ {{ app.rating if app.rating is not none else 'Нет рейтинга' }}</div>
+                    <div class="text-muted small">{{ (app.maximum_installs or 0)|num }} скачиваний (макс.)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card detail-card h-100">
+                <div class="card-body p-4">
+                    <h2 class="h5 section-title mb-3">Основная информация</h2>
+                    <table class="table table-sm detail-table mb-0">
+                        <tr><th>Название</th><td>{{ app.app_name or '—' }}</td></tr>
+                        <tr><th>ID приложения</th><td><code>{{ app.app_id }}</code></td></tr>
+                        <tr><th>Разработчик</th><td>{{ app.developer_id or '—' }}</td></tr>
+                        <tr><th>Категория</th><td>{{ app.category or '—' }}</td></tr>
+                        <tr><th>Рейтинг</th><td>{{ app.rating if app.rating is not none else '—' }}</td></tr>
+                        <tr><th>Количество оценок</th><td>{{ app.rating_count|num if app.rating_count is not none else '—' }}</td></tr>
+                        <tr><th>Возрастной рейтинг</th><td>{{ app.content_rating or '—' }}</td></tr>
+                        <tr><th>Выбор редакции</th><td>{{ 'Да' if app.editors_choice else ('Нет' if app.editors_choice is not none else '—') }}</td></tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card detail-card h-100">
+                <div class="card-body p-4">
+                    <h2 class="h5 section-title mb-3">Установки и стоимость</h2>
+                    <table class="table table-sm detail-table mb-0">
+                        <tr><th>Установки (строка)</th><td>{{ app.installs or '—' }}</td></tr>
+                        <tr><th>Минимум установок</th><td>{{ app.minimum_installs|num if app.minimum_installs is not none else '—' }}</td></tr>
+                        <tr><th>Максимум установок</th><td>{{ app.maximum_installs|num if app.maximum_installs is not none else '—' }}</td></tr>
+                        <tr><th>Бесплатное</th><td>{{ 'Да' if app.free else ('Нет' if app.free is not none else '—') }}</td></tr>
+                        <tr><th>Цена</th><td>{% if app.price is not none %}{{ app.price }} {{ app.currency or '' }}{% else %}—{% endif %}</td></tr>
+                        <tr><th>Валюта</th><td>{{ app.currency or '—' }}</td></tr>
+                        <tr><th>Размер</th><td>{{ app.size or '—' }}</td></tr>
+                        <tr><th>Минимальная версия Android</th><td>{{ app.minimum_android or '—' }}</td></tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card detail-card h-100">
+                <div class="card-body p-4">
+                    <h2 class="h5 section-title mb-3">Разработчик и ссылки</h2>
+                    <table class="table table-sm detail-table mb-0">
+                        <tr><th>Сайт разработчика</th><td>{% if app.developer_website %}<a href="{{ app.developer_website }}" target="_blank" rel="noopener noreferrer">{{ app.developer_website }}</a>{% else %}—{% endif %}</td></tr>
+                        <tr><th>Электронная почта</th><td>{% if app.developer_email %}<a href="mailto:{{ app.developer_email }}">{{ app.developer_email }}</a>{% else %}—{% endif %}</td></tr>
+                        <tr><th>Политика конфиденциальности</th><td>{% if app.privacy_policy %}<a href="{{ app.privacy_policy }}" target="_blank" rel="noopener noreferrer">Открыть страницу</a>{% else %}—{% endif %}</td></tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card detail-card h-100">
+                <div class="card-body p-4">
+                    <h2 class="h5 section-title mb-3">Даты и дополнительные параметры</h2>
+                    <table class="table table-sm detail-table mb-0">
+                        <tr><th>Дата релиза</th><td>{{ app.released or '—' }}</td></tr>
+                        <tr><th>Последнее обновление</th><td>{{ app.last_updated or '—' }}</td></tr>
+                        <tr><th>Реклама</th><td>{{ 'Есть' if app.ad_supported else ('Нет' if app.ad_supported is not none else '—') }}</td></tr>
+                        <tr><th>Встроенные покупки</th><td>{{ 'Есть' if app.in_app_purchases else ('Нет' if app.in_app_purchases is not none else '—') }}</td></tr>
+                        <tr><th>Время сбора данных</th><td>{{ app.scraped_time or '—' }}</td></tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

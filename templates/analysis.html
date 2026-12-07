@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подбор по цене</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+{% include "nav.html" %}
+<div class="container" style="max-width: 700px;">
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-dark text-white fw-bold">Подбор по цене</div>
+        <div class="card-body">
+            <p class="text-muted">
+                Сколько должны стоить платные приложения, чтобы нашлось нужное количество популярных?
+                Укажите, сколько приложений вам нужно и от скольких скачиваний приложение считается популярным.
+            </p>
+            <form action="/analysis" method="get" class="row g-3 mb-4">
+                <div class="col-md-5">
+                    <label class="form-label">Сколько приложений нужно</label>
+                    <input type="number" min="1" name="required_count" value="{{ required_count }}" class="form-control">
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label">Скачиваний не меньше</label>
+                    <input type="number" min="0" name="min_installs" value="{{ min_installs }}" class="form-control">
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary w-100">Найти</button>
+                </div>
+            </form>
+
+            {% if min_price is none %}
+                <div class="alert alert-warning mb-0">
+                    Платных приложений с такой популярностью меньше {{ required_count|num }}. Попробуйте уменьшить число скачиваний или количество приложений.
+                </div>
+            {% else %}
+                <h3 class="text-success">От {{ min_price }}</h3>
+                <p class="mb-0">
+                    Если цена не выше {{ min_price }}, набирается не меньше {{ required_count|num }} платных приложений
+                    с {{ min_installs|num }}+ скачиваний.
+                </p>
+            {% endif %}
+        </div>
+    </div>
+
+    <details class="text-muted small">
+        <summary>Подробнее</summary>
+        <p class="mt-2 mb-0">
+            Цена подбирается бинарным поиском по ответу среди {{ total_analyzed|num }} платных приложений каталога.
+        </p>
+    </details>
+</div>
+</body>
+</html>
