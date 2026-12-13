@@ -13,6 +13,8 @@ from routes.analysis import router as analysis_router
 from routes.apps import router as apps_router
 from routes.auth import router as auth_router
 from routes.bootstrap import router as bootstrap_router
+from routes.communities import router as communities_router
+from routes.outliers import router as outliers_router
 from routes.segment import router as segment_router
 from routes.similarity import router as similarity_router
 
@@ -24,6 +26,8 @@ app.include_router(analysis_router)
 app.include_router(segment_router)
 app.include_router(bootstrap_router)
 app.include_router(similarity_router)
+app.include_router(outliers_router)
+app.include_router(communities_router)
 
 @app.on_event("startup")
 def startup():

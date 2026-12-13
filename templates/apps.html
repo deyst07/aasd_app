@@ -28,6 +28,42 @@
             </div>
         </div>
 
+        <section class="mb-4 p-3 p-md-4 bg-light border rounded-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+                <div>
+                    <h4 class="mb-1">Топ-10 популярных приложений</h4>
+                    <p class="text-muted mb-0">Рейтинг по максимальному количеству установок</p>
+                </div>
+                <span class="badge text-bg-primary">Бинарная max-heap</span>
+            </div>
+            {% if top_apps %}
+            <div class="table-responsive">
+                <table class="table table-sm table-hover align-middle mb-0 bg-white">
+                    <thead>
+                        <tr>
+                            <th>Место</th>
+                            <th>Приложение</th>
+                            <th>Разработчик</th>
+                            <th class="text-end">Максимум установок</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for app in top_apps %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td><a class="app-link fw-semibold text-decoration-none" href="/apps/{{ app.app_id|urlencode }}">{{ app.app_name|appname }}</a></td>
+                            <td>{{ app.developer_id }}</td>
+                            <td class="text-end fw-semibold">{{ app.maximum_installs|num }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+                <p class="text-muted mb-0">Нет приложений с указанным количеством установок.</p>
+            {% endif %}
+        </section>
+
         <div class="table-responsive">
             <table class="table table-striped table-hover table-bordered align-middle table-sm">
                 <thead class="table-dark">

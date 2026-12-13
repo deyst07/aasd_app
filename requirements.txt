@@ -7,3 +7,5 @@ python-multipart
 jinja2
 numpy
 datasketch
+scikit-learn
+networkx>=3.0

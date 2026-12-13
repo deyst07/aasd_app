@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поиск аномалий</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+{% include "nav.html" %}
+<div class="container-fluid px-4" style="max-width: 1250px;">
+    <h2 class="mb-1">Поиск аномальных приложений</h2>
+    <p class="text-muted">Isolation Forest: 100 деревьев, max_samples = 256, contamination = 0.01.</p>
+
+    {% if error is defined %}
+        <div class="alert alert-warning">{{ error }}</div>
+    {% else %}
+    <div class="row g-3 mb-4">
+        <div class="col-md-4"><div class="card h-100"><div class="card-body">
+            <div class="text-muted small">Всего приложений в каталоге</div>
+            <div class="fs-4 fw-semibold">{{ total_rows|num }}</div>
+        </div></div></div>
+        <div class="col-md-4"><div class="card h-100"><div class="card-body">
+            <div class="text-muted small">Приложений в анализе</div>
+            <div class="fs-4 fw-semibold">{{ analyzed_rows|num }}</div>
+        </div></div></div>
+        <div class="col-md-4"><div class="card h-100"><div class="card-body">
+            <div class="text-muted small">Найдено аномалий</div>
+            <div class="fs-4 fw-semibold">{{ anomaly_count|num }}</div>
+        </div></div></div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-dark text-white fw-semibold">Обнаруженные аномальные приложения</div>
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle mb-0">
+                <thead>
+                    <tr><th>№</th><th>Приложение</th><th>Рейтинг</th><th>Количество оценок</th><th>Максимум установок</th><th>Anomaly score</th></tr>
+                </thead>
+                <tbody>
+                {% for app in top_apps %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td><a href="/apps/{{ app.app_id }}">{{ app.app_name|appname }}</a></td>
+                        <td>{{ "%.2f"|format(app.rating) }}</td>
+                        <td>{{ app.rating_count|num }}</td>
+                        <td>{{ app.maximum_installs|num }}</td>
+                        <td>{{ "%.4f"|format(app.anomaly_score) }}</td>
+                    </tr>
+                {% endfor %}
+                {% if not top_apps %}
+                    <tr><td colspan="6" class="text-center text-muted py-4">Аномальные приложения не обнаружены.</td></tr>
+                {% endif %}
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer text-muted small">
+            Показаны 10 приложений с наибольшим anomaly score среди записей, которые модель отметила как аномальные.
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="card-title">О модели</h5>
+            <p class="mb-2">Isolation Forest анализирует три числовых признака одновременно: рейтинг, количество оценок и максимальное количество установок.</p>
+            <ul class="mb-2">
+                <li><strong>n_estimators = 100</strong> — количество деревьев в ансамбле.</li>
+                <li><strong>max_samples = 256</strong> — размер выборки для построения каждого дерева (если записей меньше 256, используется доступное количество).</li>
+                <li><strong>contamination = 0.01</strong> — ожидаемая доля аномалий около 1%.</li>
+            </ul>
+            <p class="text-muted small mb-0">Anomaly score — показатель необычности объекта, а не вероятность того, что приложение является ошибочным или мошенническим. В модель не передаются ID и название приложения.</p>
+        </div>
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>

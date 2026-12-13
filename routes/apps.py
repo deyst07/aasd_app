@@ -5,6 +5,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
+from algorithms.max_heap import get_top_apps
 from auth import require_user
 from database.database import get_db
 from models.models import GoogleApp
@@ -62,6 +63,16 @@ def apps_page(
 ):
     page = max(page, 1)
     total = db.scalar(select(func.count()).select_from(GoogleApp)) or 0
+    top_rows = db.execute(
+        select(
+            GoogleApp.app_id,
+            GoogleApp.app_name,
+            GoogleApp.developer_id,
+            GoogleApp.maximum_installs,
+        ).where(GoogleApp.maximum_installs.is_not(None))
+    ).yield_per(1000)
+    top_apps = get_top_apps(top_rows, limit=10)
+
     apps = db.scalars(
         select(GoogleApp)
         .order_by(GoogleApp.app_name, GoogleApp.app_id)
@@ -73,7 +84,7 @@ def apps_page(
         request=request,
         name="apps.html",
         context={
-            "user": user, "apps": apps, "page": page,
+            "user": user, "apps": apps, "top_apps": top_apps, "page": page,
             "first_number": (page - 1) * PAGE_LIMIT + 1,
             "has_next": page * PAGE_LIMIT < total,
         },

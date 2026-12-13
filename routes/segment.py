@@ -21,7 +21,7 @@ def get_trees(db):
     if _tree_data is None:
         rows = db.execute(
             select(GoogleApp.maximum_installs, GoogleApp.price)
-            .order_by(GoogleApp.app_id)
+            .order_by(GoogleApp.app_name, GoogleApp.app_id)
         ).all()
         installs = [int(row[0] or 0) for row in rows]
         paid = [1 if (row[1] or 0) > 0 else 0 for row in rows]

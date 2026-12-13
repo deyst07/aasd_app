@@ -7,6 +7,8 @@
             <a class="nav-link {% if request.url.path == '/segment' %}active{% endif %}" href="/segment">Статистика</a>
             <a class="nav-link {% if request.url.path == '/bootstrap' %}active{% endif %}" href="/bootstrap">Bootstrap</a>
             <a class="nav-link {% if request.url.path == '/similarity' %}active{% endif %}" href="/similarity">Похожие разработчики</a>
+            <a class="nav-link {% if request.url.path == '/outliers' %}active{% endif %}" href="/outliers">Поиск аномалий</a>
+            <a class="nav-link {% if request.url.path == '/communities' %}active{% endif %}" href="/communities">Сообщества</a>
         </div>
         <form method="post" action="/logout" class="d-flex align-items-center mb-0">
             <span class="text-light me-3">{{ user.username }}</span>
